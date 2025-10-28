@@ -1,0 +1,116 @@
+/* ======== PRELOADER ======== */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #eaf3fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    border: 6px solid #cce3f5;
+    border-top: 6px solid #5dade2;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ======== BODY ======== */
+body {
+    background-color: #f4f7fb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ======== NAVBAR ======== */
+.navbar {
+    background-color: #5dade2;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: white !important;
+}
+
+/* ======== CONTAINER PRINCIPAL ======== */
+.container {
+    margin-top: 40px;
+    max-width: 600px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2e86c1;
+    font-weight: 600;
+}
+
+/* ======== BOTÃO CADASTRAR ======== */
+#btnCadastrar {
+    background-color: #5dade2;
+    border: none;
+    font-size: 18px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+#btnCadastrar:hover {
+    background-color: #21618c;
+}
+
+/* ======== BOX DA FOTO ======== */
+#fotoBox {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#fotoTirada {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
+    border: 3px solid #5dade2;
+}
+
+/* ======== FORMULÁRIO ======== */
+.form-label {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* ======== BOTÃO ENVIAR ======== */
+#btnEnviar {
+    background-color: #2e86c1;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#btnEnviar:hover {
+    background-color: #1b4f72;
+}

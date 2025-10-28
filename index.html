@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flange Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function(){ emailjs.init("SEU_USER_ID"); })();
+    </script>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader"><div class="spinner"></div></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Flange Manager</a>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <div class="container mt-4">
+        <h2>Sistema de Cadastro</h2>
+
+        <button id="btnCadastrar" class="btn mb-3">Cadastrar Foto</button>
+        <input type="file" id="inputCamera" accept="image/*" capture="environment" style="display:none;">
+        <div id="fotoBox" class="mb-3" style="display:none;">
+            <img id="fotoTirada" class="img-fluid rounded border" src="" alt="Foto capturada">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Número da pasta</label>
+            <input type="text" id="numeroPasta" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Número da linha</label>
+            <input type="text" id="numeroLinha" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Número do junta</label>
+            <input list="spoolList" id="numeroSpool" class="form-control">
+            <datalist id="spoolList">
+                <option value="1"></option>
+                <option value="2"></option>
+                <option value="3"></option>
+                <option value="4"></option>
+                <option value="5"></option>
+            </datalist>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Matrícula</label>
+            <input type="text" id="mat" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Observação</label>
+            <input type="text" id="observacao" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email de destino</label>
+            <input type="email" id="emailDestino" class="form-control" placeholder="Digite o email">
+        </div>
+
+        <button id="btnEnviar" class="btn">Enviar</button>
+    </div>
+
+    <!-- MODAL CONFIRMAÇÃO -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirme os Dados</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Número da pasta:</strong> <span id="confPasta"></span></p>
+                    <p><strong>Número da linha:</strong> <span id="confLinha"></span></p>
+                    <p><strong>Número do junta:</strong> <span id="confSpool"></span></p>
+                    <p><strong>Matrícula:</strong> <span id="confMat"></span></p>
+                    <p><strong>Observação:</strong> <span id="confObs"></span></p>
+                    <img id="confFoto" class="img-fluid rounded border">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btnConfirmSend" class="btn btn-primary">Confirmar e Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
